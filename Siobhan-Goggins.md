@@ -41,9 +41,9 @@ I gained today a greater understanding of spies, which I did understand to a poi
 
 In essence, I discovered you can essentially mock anything and everything, and once you disassociate yourself from the apprehension of mocking something that you have no experience in, it just becomes the same ole'. I for one struggled to disassociate from the apprehension but this project has ways to go and I can practice my new found understanding in earnest.
 
-We were also introduced to the concept of factory pattern functions by Mark, our morning coach to aid mocking dependencies in our classes, specifically our IndexSpec.js test.
+We were also introduced to the concept of factory pattern functions by Mark, our morning coach, to aid mocking dependencies in our classes, specifically our IndexSpec.js test.
 
-In our IndexSpec.js we needed needed to mock game class, where we pass a new player instance into the constructor, we couldn't successfully mock it in our tests and had to create the following code at the bottom of game.js.
+In our IndexSpec.js we needed needed to mock Game class, where we pass a new player instance into its constructor. The problem was the function we created to do this in our tests had its own behavior. Our function failed to truly mock Game class so we had to add the following code at the bottom of Game.js.
 
 ```javascript
 function GameFactory() {
@@ -53,7 +53,7 @@ function GameFactory() {
 }
 ```
 
-This essentially allows us to create a new instance of game in a different way.This method  is most useful for testing and especially necessary when the main class has arguments (e.g instances of another class) that are passsed to the constructor function. 
+This essentially allows us to create a new instance of Game in a different way. This method  is most useful for testing, and especially necessary when the class has arguments (e.g instances of another class) that are passed to the constructor. 
 
 Inside the factory function, in this example we've stated the build function creates a new Player instance that we've passed as an argument to new Game instance. 
 
@@ -68,7 +68,7 @@ beforeEach(() => {
 });
 ```
 
-and inside Index.js we write:
+and inside Index.js we wrote:
 
 ```javascript
 function Index(gameFactory = new GameFactory(), documentObject = document) {
@@ -78,5 +78,7 @@ function Index(gameFactory = new GameFactory(), documentObject = document) {
 ..
 }
 ```
+
+This successfully mocked what we our game class!
 
 Overall a productive day. 
