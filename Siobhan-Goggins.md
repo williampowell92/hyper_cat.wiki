@@ -25,3 +25,7 @@ Goals for Wednesday
 2. finish index.js
 3. player.js 
 4. and debug
+
+Websites:
+html keycodes: http://keycode.info/
+jasmine spy cheatsheet: http://tobyho.com/2011/12/15/jasmine-spy-cheatsheet/
