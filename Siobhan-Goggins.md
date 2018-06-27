@@ -28,4 +28,55 @@ Goals for Wednesday
 
 Websites:
 html keycodes: http://keycode.info/
+
 jasmine spy cheatsheet: http://tobyho.com/2011/12/15/jasmine-spy-cheatsheet/
+
+## Wednesday
+
+Oh mai gawd , how can 15 lines of code need 48lines of test code (and that after we refactored and removed around 4 additional tests)... this was the scenario for Index.js and IndexSpec.js.
+
+We suffered again today from the slowness of TDD'ing, but that was offset by a great learning experience for the entire team, and the end product was we were able to render a rectangle (actor) onto a blank canvas that had the ability to jump and move.
+
+I gained today a greater understanding of spies, which I did understand to a point before but feared them and had never needed to implement to such a degree, and therefore missed out on their awesome power, and the order you should chain spies.
+
+In essence, I discovered you can essentially mock anything and everything, and once you disassociate yourself from the apprehension of mocking something that you have no experience in, it just becomes the same ole'. I for one struggled to disassociate from the apprehension but this project has ways to go and I can practice my new found understanding in earnest.
+
+We were also introduced to the concept of factory pattern functions by Mark, our morning coach to aid mocking dependencies in our classes, specifically our IndexSpec.js test.
+
+In our IndexSpec.js we needed needed to mock game class, where we pass a new player instance into the constructor, we couldn't successfully mock it in our tests and had to create the following code at the bottom of game.js.
+
+```javascript
+function GameFactory() {
+  return {
+    build: (player = new Player()) => new Game(player)
+  };
+}
+```
+
+This essentially allows us to create a new instance of game in a different way.This method  is most useful for testing and especially necessary when the main class has arguments (e.g instances of another class) that are passsed to the constructor function. 
+
+Inside the factory function, in this example we've stated the build function creates a new Player instance that we've passed as an argument to new Game instance. 
+
+Now all we need to do in our IndexSpec.js test is write the following code:
+
+```javascript
+beforeEach(() => {
+    gameFactory = new GameFactory();
+     spyOn(gameFactory, 'build').and.returnValue(mockGame);
+    index = new Index(gameFactory, mockDocument);
+...
+});
+```
+
+and inside Index.js we write:
+
+```javascript
+function Index(gameFactory = new GameFactory(), documentObject = document) {
+  const canvas = documentObject.querySelector('canvas');
+..
+  this.game = gameFactory.build();
+..
+}
+```
+
+Overall a productive day. 
