@@ -4,7 +4,7 @@
 
 Today we hit our first blocker, unit testing our 'Keyboarder' class. The Keyboarder class is responsible for recording keyboard input from the user for the game to use. We knew how to catch a keyboard input event in our code:
 
-```
+```javascript
 window.onkeydown = function onKeyDown(e) {
   <do this>
 };
@@ -16,7 +16,7 @@ window.onkeyup = function onKeyUp(e) {
 
 Our challenge was to create fake keyboard presses to make sure our class was doing the right thing. After some intensive Googling, and lots of trial and error, we found the code we were looking for:
 
-```
+```javascript
 function pressKey(key) {
   const event = new KeyboardEvent('keydown', { key });
   window.dispatchEvent(event);
